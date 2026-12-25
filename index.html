@@ -26,7 +26,19 @@ body{background:#0b0503}
 h1{font-size:clamp(3rem,15vw,4.6rem);line-height:.98;font-weight:600;margin:10px 0;text-shadow:0 0 34px rgba(255,166,60,.55),0 2px 14px #0b0503}
 .frase{font-style:italic;font-size:1.45rem;line-height:1.3;max-width:19rem;color:#ffe2b0}
 .cuando{margin-top:18px;font-size:1.5rem;line-height:1.35}
-#concierto .btn{margin-top:18px;border:1px solid #f3c87a;color:#fdf0d5;background:rgba(20,8,3,.65);font:600 15px Cinzel,Georgia,serif;letter-spacing:.08em;text-shadow:none}
+#concierto .btn{cursor:pointer;margin-top:18px;border:1px solid #f3c87a;color:#fdf0d5;background:rgba(20,8,3,.65);font:600 15px Cinzel,Georgia,serif;letter-spacing:.08em;text-shadow:none}
+
+#entrada{margin-top:14px;padding:8px;color:#ffe2b0;font-size:1.25rem;text-underline-offset:5px}
+/* desplegable de canciones */
+#canciones{margin:auto;width:min(92vw,400px);max-height:82vh;max-height:82svh;padding:0;border:1px solid #f3c87a;border-radius:22px;background:#1a0b04;color:#fdf0d5;font-family:'Cormorant Garamond',Georgia,serif;text-align:center;box-shadow:0 0 60px rgba(255,150,40,.35)}
+#canciones[open]{display:flex;flex-direction:column}
+#canciones::backdrop{background:rgba(8,3,1,.78)}
+#canciones h2{font:600 1.35rem Cinzel,Georgia,serif;color:#f3c87a;padding:18px 16px 10px}
+#canciones ol{-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-image:linear-gradient(#000 85%,transparent);padding-bottom:34px!important;list-style:none;overflow-y:auto;overscroll-behavior:contain;padding:0 20px;min-height:0}
+#canciones li{padding:9px 0;border-top:1px solid rgba(243,200,122,.22);font-size:1.3rem;line-height:1.2}
+#canciones small{display:block;font:400 16px 'Josefin Sans',system-ui,sans-serif;color:#e4c9a0;margin-top:3px}
+#canciones form{padding:12px}
+#canciones .btn{border:0;background:#f3c87a;color:#1a0b04;font:600 16px 'Josefin Sans',system-ui,sans-serif;cursor:pointer;min-height:48px}
 
 /* velas: se generan con JavaScript */
 #velas{position:relative;width:calc(100% + 44px);height:38vh;height:38svh;min-height:180px;flex:none;z-index:2;pointer-events:none;margin-bottom:-24px}
@@ -55,7 +67,7 @@ h2{font:500 clamp(2.5rem,12vw,3.8rem)/1.1 Cinzel,Georgia,serif;letter-spacing:.0
 .firma{margin-top:18px;font:italic 500 1.4rem 'Cormorant Garamond',Georgia,serif;color:#96501f}
 
 @media (max-height:660px){
-  .marca{font-size:16px}h1{font-size:2.8rem;margin:6px 0}.frase{font-size:1.2rem}.cuando{font-size:1.25rem;margin-top:8px}
+  .marca{font-size:16px}h1{font-size:2.8rem;margin:6px 0}.frase{font-size:1.2rem}.cuando{font-size:1.25rem;margin-top:8px}#entrada{margin-top:4px;font-size:1.1rem}
   #concierto .btn{margin-top:10px;min-height:46px}#concierto .centro{padding-top:14px}
   .sello{margin-bottom:8px}.paises{margin:8px 0}#cena .btn,.firma{margin-top:10px}
 }
@@ -75,11 +87,33 @@ h2{font:500 clamp(2.5rem,12vw,3.8rem)/1.1 Cinzel,Georgia,serif;letter-spacing:.0
     <h1>Lo Mejor<br>de los 80</h1>
     <p class="frase">Un cuarteto de cuerda, cientos de velas y nosotros dos.</p>
     <p class="cuando">Sábado 6 de febrero · 19:00<br>Colegio San José</p>
-    <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Colegio+San+Jos%C3%A9+Plaza+Colegio+de+Santa+Cruz+9+Valladolid">Cómo llegar</a>
+    <button class="btn" id="abrir" type="button" aria-haspopup="dialog">♪ Las canciones</button>
+    <a id="entrada" target="_blank" rel="noopener" href="https://feverup.com/m/868974">Ver el concierto ↗</a>
   </div>
   <div id="velas" aria-hidden="true"></div>
   <a id="bajar" href="#cena">Y después… <span aria-hidden="true">↓</span></a>
 </section>
+
+<!-- ================= DESPLEGABLE DE CANCIONES ================= -->
+<dialog id="canciones" aria-labelledby="tc">
+  <h2 id="tc">Las canciones</h2>
+  <ol>
+    <li>Don't Stop Believin'<small>Journey</small></li>
+    <li>Eye of the Tiger<small>Survivor</small></li>
+    <li>Take on Me<small>a-ha</small></li>
+    <li>Walking on Sunshine<small>Katrina &amp; The Waves</small></li>
+    <li>Sweet Dreams<small>Eurythmics</small></li>
+    <li>Girls Just Want to Have Fun<small>Cyndi Lauper</small></li>
+    <li>Wake Me Up Before You Go-Go<small>Wham!</small></li>
+    <li>Sweet Child O' Mine<small>Guns N' Roses</small></li>
+    <li>Africa<small>Toto</small></li>
+    <li>Total Eclipse of the Heart<small>Bonnie Tyler</small></li>
+    <li>Livin' on a Prayer<small>Bon Jovi</small></li>
+    <li>Footloose<small>Kenny Loggins</small></li>
+    <li>I Wanna Dance with Somebody<small>Whitney Houston</small></li>
+  </ol>
+  <form method="dialog"><button class="btn">Cerrar</button></form>
+</dialog>
 
 <!-- ================= PANTALLA 2: CENA ================= -->
 <section class="pantalla" id="cena">
@@ -94,12 +128,18 @@ h2{font:500 clamp(2.5rem,12vw,3.8rem)/1.1 Cinzel,Georgia,serif;letter-spacing:.0
   <p class="lema">La vuelta al mundo<br>en 7 platos</p>
   <p class="paises" role="img" aria-label="Corea, Grecia, Perú, Singapur, Noruega, Nepal y Marruecos">🇰🇷🇬🇷🇵🇪🇸🇬🇳🇴🇳🇵🇲🇦</p>
   <p class="donde">20:30 · Crisol<br>Calle de la Antigua, 6</p>
-  <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Alquimia+Crisol+Calle+de+la+Antigua+6+Valladolid">Cómo llegar</a>
   <!-- ===== MENSAJE FINAL: CAMBIA AQUÍ EL TEXTO ===== -->
-  <p class="firma">Feliz Navidad, papá</p>
+  <p class="firma">Feliz Navidad</p>
 </section>
 
 <script>
+/* abrir y cerrar las canciones (también se cierra tocando fuera) */
+(function () {
+  var d = document.getElementById('canciones');
+  document.getElementById('abrir').addEventListener('click', function () { d.showModal(); d.querySelector('ol').scrollTop = 0; });
+  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+})();
+
 /* ========== VELAS: filas de atrás (pequeñas) a delante (grandes) ========== */
 (function () {
   var caja = document.getElementById('velas');
